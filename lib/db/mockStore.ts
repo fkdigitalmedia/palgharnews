@@ -1,0 +1,295 @@
+import { Article, Category, Source, SourceFeedItem, AIProviderConfig, AIPrompt, AdSenseSettings, AuditLog } from '../types';
+
+export const initialCategories: Category[] = [
+  { id: 'cat-1', name: 'Technology', slug: 'technology', description: 'Tech breakthroughs, software, hardware, and digital innovation', display_order: 1, is_active: true },
+  { id: 'cat-2', name: 'Business', slug: 'business', description: 'Financial markets, global economy, corporate news, and trade', display_order: 2, is_active: true },
+  { id: 'cat-3', name: 'World', slug: 'world', description: 'International affairs, geopolitics, and world news', display_order: 3, is_active: true },
+  { id: 'cat-4', name: 'India', slug: 'india', description: 'National policy, governance, infrastructure, and developments', display_order: 4, is_active: true },
+  { id: 'cat-5', name: 'Artificial Intelligence', slug: 'ai', description: 'LLMs, AI ethics, automation, and frontier intelligence', display_order: 5, is_active: true },
+  { id: 'cat-6', name: 'Entertainment', slug: 'entertainment', description: 'Cinema, media, culture, and arts news', display_order: 6, is_active: true },
+  { id: 'cat-7', name: 'Sports', slug: 'sports', description: 'Cricket, football, tournaments, and athletic achievements', display_order: 7, is_active: true },
+];
+
+export const initialSources: Source[] = [
+  {
+    id: 'src-1',
+    name: 'TechCrunch RSS',
+    website_url: 'https://techcrunch.com',
+    rss_url: 'https://techcrunch.com/feed/',
+    source_type: 'RSS',
+    language: 'en',
+    country: 'US',
+    default_category_id: 'cat-1',
+    is_active: true,
+    fetch_interval_minutes: 15,
+    attribution_text: 'Source: TechCrunch (Original Publisher)',
+    ai_enabled: true,
+    auto_publish_enabled: false,
+    last_fetched_at: new Date(Date.now() - 1000 * 60 * 30).toISOString(),
+  },
+  {
+    id: 'src-2',
+    name: 'BBC World News',
+    website_url: 'https://www.bbc.com/news',
+    rss_url: 'http://feeds.bbci.co.uk/news/rss.xml',
+    source_type: 'RSS',
+    language: 'en',
+    country: 'GB',
+    default_category_id: 'cat-3',
+    is_active: true,
+    fetch_interval_minutes: 15,
+    attribution_text: 'Source: BBC News',
+    ai_enabled: true,
+    auto_publish_enabled: false,
+    last_fetched_at: new Date(Date.now() - 1000 * 60 * 45).toISOString(),
+  },
+  {
+    id: 'src-3',
+    name: 'Economic Times India',
+    website_url: 'https://economictimes.indiatimes.com',
+    rss_url: 'https://economictimes.indiatimes.com/rssfeedstopstories.cms',
+    source_type: 'RSS',
+    language: 'en',
+    country: 'IN',
+    default_category_id: 'cat-2',
+    is_active: true,
+    fetch_interval_minutes: 30,
+    attribution_text: 'Source: The Economic Times',
+    ai_enabled: true,
+    auto_publish_enabled: false,
+    last_fetched_at: new Date(Date.now() - 1000 * 60 * 60).toISOString(),
+  }
+];
+
+export const initialArticles: Article[] = [
+  {
+    id: 'art-101',
+    title: 'Next-Generation AI Models Revolutionize Global Software Engineering Workflows',
+    slug: 'next-gen-ai-models-revolutionize-software-engineering',
+    excerpt: 'Frontier AI models demonstrate unprecedented reasoning and automated coding capabilities, transforming how developers design, test, and deploy production software.',
+    content: `
+<p><strong>PALGHAR KHABAR DESK</strong> — Autonomous software engineering has reached a major milestone today as modern frontier AI models exhibit hyper-accurate code comprehension, multi-file refactoring, and automated vulnerability detection.</p>
+<h2>Key Breakthroughs in Autonomous Coding</h2>
+<p>Software development teams worldwide are reporting up to a 60% acceleration in feature delivery when leveraging pair-programming agents equipped with real-time semantic analysis.</p>
+<blockquote class="border-l-4 border-brand-500 pl-4 my-4 italic text-slate-300">
+"The shift is comparable to the move from assembly code to high-level programming languages decades ago," stated senior technology analysts.
+</blockquote>
+<p>Key architectural advances include context-window optimizations, deterministic JSON output verification, and low-latency response streaming.</p>
+<h3>Industry Impact & Adoption</h3>
+<p>Enterprise platforms are integrating these agents directly into continuous deployment pipelines, allowing instant automated bug fixes and real-time security auditing prior to production releases.</p>
+`,
+    featured_image: 'https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?auto=format&fit=crop&w=1200&q=80',
+    author_name: 'Palghar News Desk',
+    category_id: 'cat-5',
+    category_name: 'Artificial Intelligence',
+    category_slug: 'ai',
+    source_id: 'src-1',
+    source_attribution: 'Source: TechCrunch (Original Publisher)',
+    source_url: 'https://techcrunch.com',
+    status: 'PUBLISHED',
+    duplicate_status: 'UNIQUE',
+    writing_mode: 'STANDARD',
+    word_count: 650,
+    seo_title: 'Next-Gen AI Models Revolutionize Software Engineering | Palghar Khabar',
+    meta_description: 'Frontier AI models demonstrate unprecedented reasoning and automated coding capabilities, transforming software engineering.',
+    canonical_url: 'https://palgharkhabar.com/news/next-gen-ai-models-revolutionize-software-engineering',
+    image_alt_text: 'Abstract neural network visualization depicting AI software development',
+    is_featured: true,
+    is_breaking: true,
+    is_trending: true,
+    trending_score: 98.5,
+    view_count: 1420,
+    published_at: new Date(Date.now() - 1000 * 60 * 120).toISOString(),
+    created_at: new Date(Date.now() - 1000 * 60 * 180).toISOString(),
+    updated_at: new Date(Date.now() - 1000 * 60 * 120).toISOString(),
+    tags: ['AI', 'Software Engineering', 'Technology', 'Future Tech'],
+  },
+  {
+    id: 'art-102',
+    title: 'Global Semiconductor Markets surge Following Breakthrough Energy-Efficiency Chiplet Design',
+    slug: 'global-semiconductor-markets-surge-chiplet-design',
+    excerpt: 'Stock markets across Asia, Europe, and the US saw major gains following the announcement of revolutionary ultra-low power chiplet architecture.',
+    content: `
+<p><strong>MUMBAI / NEW YORK</strong> — Global financial indices experienced a significant rally following the introduction of a high-performance, energy-efficient microchip architecture.</p>
+<p>The new chiplet design promises to cut data center energy consumption by over 40% while maintaining peak processing speeds necessary for complex cloud computations.</p>
+<h3>Market Reaction</h3>
+<p>Leading tech stocks jumped 4.8% in early trading sessions. Investors cite the reduced power requirement as a crucial catalyst for scaling green data infrastructure globally.</p>
+`,
+    featured_image: 'https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=1200&q=80',
+    author_name: 'Financial Bureau',
+    category_id: 'cat-2',
+    category_name: 'Business',
+    category_slug: 'business',
+    source_id: 'src-3',
+    source_attribution: 'Source: The Economic Times',
+    source_url: 'https://economictimes.indiatimes.com',
+    status: 'PUBLISHED',
+    duplicate_status: 'UNIQUE',
+    writing_mode: 'STANDARD',
+    word_count: 520,
+    seo_title: 'Semiconductor Markets Surge on New Chiplet Design | Palghar Khabar',
+    meta_description: 'Global tech stock indices surge after breakthrough energy-efficient chiplet architecture is revealed.',
+    canonical_url: 'https://palgharkhabar.com/news/global-semiconductor-markets-surge-chiplet-design',
+    image_alt_text: 'Silicon microchip circuit board close up',
+    is_featured: true,
+    is_breaking: false,
+    is_trending: true,
+    trending_score: 91.0,
+    view_count: 980,
+    published_at: new Date(Date.now() - 1000 * 60 * 360).toISOString(),
+    created_at: new Date(Date.now() - 1000 * 60 * 400).toISOString(),
+    updated_at: new Date(Date.now() - 1000 * 60 * 360).toISOString(),
+    tags: ['Semiconductors', 'Business', 'Finance', 'Markets'],
+  },
+  {
+    id: 'art-103',
+    title: 'India Unveils Massive High-Speed Renewable Energy Corridor Project',
+    slug: 'india-unveils-renewable-energy-corridor-project',
+    excerpt: 'The national infrastructure project will connect major solar and wind farms in Western India directly to industrial economic zones.',
+    content: `
+<p><strong>NEW DELHI</strong> — India has officially launched construction on one of the world’s largest integrated green energy transmission grids.</p>
+<p>Spanning over 2,500 kilometers across western and central corridors, the grid will streamline solar energy delivery from high-yield solar parks directly into manufacturing hubs.</p>
+`,
+    featured_image: 'https://images.unsplash.com/photo-1509391365360-2e959784a276?auto=format&fit=crop&w=1200&q=80',
+    author_name: 'National Desk',
+    category_id: 'cat-4',
+    category_name: 'India',
+    category_slug: 'india',
+    source_id: 'src-3',
+    source_attribution: 'Source: Official Government Press Release',
+    source_url: 'https://pib.gov.in',
+    status: 'PUBLISHED',
+    duplicate_status: 'UNIQUE',
+    writing_mode: 'STANDARD',
+    word_count: 480,
+    seo_title: 'India Launches Massive Renewable Energy Corridor | Palghar Khabar',
+    meta_description: 'India starts construction on a 2500km green energy transmission grid connecting solar parks to industrial corridors.',
+    canonical_url: 'https://palgharkhabar.com/news/india-unveils-renewable-energy-corridor-project',
+    image_alt_text: 'Solar panels installed across vast landscape',
+    is_featured: false,
+    is_breaking: false,
+    is_trending: true,
+    trending_score: 87.2,
+    view_count: 810,
+    published_at: new Date(Date.now() - 1000 * 60 * 500).toISOString(),
+    created_at: new Date(Date.now() - 1000 * 60 * 550).toISOString(),
+    updated_at: new Date(Date.now() - 1000 * 60 * 500).toISOString(),
+    tags: ['India', 'Solar Power', 'Infrastructure', 'Green Energy'],
+  },
+  {
+    id: 'art-104',
+    title: 'Space Exploration Team Discovers Water-Ice Deposits on Lunar South Pole Region',
+    slug: 'space-exploration-discovers-water-ice-lunar-south-pole',
+    excerpt: 'High-resolution radar mapping from orbiting lunar probes confirms extensive subsurface water ice, boosting long-term planetary exploration plans.',
+    content: `
+<p><strong>GENEVA / WASHINGTON</strong> — Planetary scientists have confirmed the location of vast, pure subsurface water-ice deposits inside permanently shadowed craters at the Moon’s South Pole.</p>
+<p>The discovery significantly simplifies future crewed lunar missions, as local ice deposits can be converted into life-support oxygen and hydrogen rocket fuel.</p>
+`,
+    featured_image: 'https://images.unsplash.com/photo-1614728894747-a83421e2b9c9?auto=format&fit=crop&w=1200&q=80',
+    author_name: 'Science Reporter',
+    category_id: 'cat-3',
+    category_name: 'World',
+    category_slug: 'world',
+    source_id: 'src-2',
+    source_attribution: 'Source: BBC World News',
+    source_url: 'https://bbc.com/news',
+    status: 'PUBLISHED',
+    duplicate_status: 'UNIQUE',
+    writing_mode: 'STANDARD',
+    word_count: 590,
+    seo_title: 'Water Ice Discovered on Lunar South Pole | Palghar Khabar',
+    meta_description: 'Orbiting probes confirm extensive subsurface water ice at Moon South Pole craters.',
+    canonical_url: 'https://palgharkhabar.com/news/space-exploration-discovers-water-ice-lunar-south-pole',
+    image_alt_text: 'Moon surface rendering showing craters',
+    is_featured: false,
+    is_breaking: false,
+    is_trending: false,
+    trending_score: 72.0,
+    view_count: 640,
+    published_at: new Date(Date.now() - 1000 * 60 * 800).toISOString(),
+    created_at: new Date(Date.now() - 1000 * 60 * 900).toISOString(),
+    updated_at: new Date(Date.now() - 1000 * 60 * 800).toISOString(),
+    tags: ['Space', 'Science', 'Astronomy', 'Moon'],
+  },
+  {
+    id: 'art-105',
+    title: 'AI Draft Pending Review: Breakthrough Quantum Encryption Protocol Announced',
+    slug: 'breakthrough-quantum-encryption-protocol-announced',
+    excerpt: 'Newly generated AI editorial draft awaiting admin review and verification before public deployment.',
+    content: `
+<p><strong>PENDING EDITOR APPROVAL</strong> — Cybersecurity researchers have revealed a lattice-based quantum encryption protocol resilient against future quantum computing decryption attacks.</p>
+<p>The protocol operates with minimal latency overhead, enabling implementation on standard microcontrollers and smart edge devices.</p>
+`,
+    featured_image: 'https://images.unsplash.com/photo-1526374965328-7f61d4dc18c5?auto=format&fit=crop&w=1200&q=80',
+    author_name: 'AI Generator',
+    category_id: 'cat-1',
+    category_name: 'Technology',
+    category_slug: 'technology',
+    source_id: 'src-1',
+    source_attribution: 'Source: TechCrunch (Original Publisher)',
+    source_url: 'https://techcrunch.com',
+    status: 'PENDING_REVIEW',
+    duplicate_status: 'UNIQUE',
+    writing_mode: 'STANDARD',
+    word_count: 420,
+    seo_title: 'Quantum Encryption Protocol Announced | Palghar Khabar',
+    meta_description: 'Quantum encryption protocol revealed to withstand next-gen decryption.',
+    canonical_url: 'https://palgharkhabar.com/news/breakthrough-quantum-encryption-protocol-announced',
+    image_alt_text: 'Digital security matrix lines',
+    is_featured: false,
+    is_breaking: false,
+    is_trending: false,
+    trending_score: 50.0,
+    view_count: 0,
+    published_at: undefined,
+    created_at: new Date(Date.now() - 1000 * 60 * 30).toISOString(),
+    updated_at: new Date(Date.now() - 1000 * 60 * 30).toISOString(),
+    tags: ['Quantum', 'Security', 'Technology'],
+  }
+];
+
+export const initialAIProviders: AIProviderConfig[] = [
+  { id: 'prov-1', name: 'OpenAI', provider: 'OpenAI', is_enabled: true, priority: 1, default_model: 'gpt-4o-mini' },
+  { id: 'prov-2', name: 'Gemini', provider: 'Gemini', is_enabled: true, priority: 2, default_model: 'gemini-1.5-flash' },
+  { id: 'prov-3', name: 'OpenRouter', provider: 'OpenRouter', is_enabled: true, priority: 3, default_model: 'anthropic/claude-3.5-haiku' },
+  { id: 'prov-4', name: 'DeepSeek', provider: 'DeepSeek', is_enabled: true, priority: 4, default_model: 'deepseek-chat' },
+];
+
+export const initialAIPrompts: AIPrompt[] = [
+  {
+    id: 'prompt-1',
+    prompt_type: 'FACT_EXTRACTION',
+    title: 'Standard Fact Extraction Prompt',
+    system_prompt: 'Extract structured facts (event, who, what, when, where, why, how, numbers, quotes, uncertainties) from news source text. Do not hallucinate missing information.',
+    user_prompt_template: 'Source Article:\nTitle: {{title}}\nContent: {{content}}',
+    is_active: true,
+  },
+  {
+    id: 'prompt-2',
+    prompt_type: 'NEWS_REWRITE',
+    title: 'Standard News Rewrite & Editorial Draft',
+    system_prompt: 'Generate an original, clear, and professional news article draft based strictly on extracted facts. Provide primary headline, 3 alternatives, summary, and SEO metadata.',
+    user_prompt_template: 'Facts:\n{{facts}}\nMode: {{mode}}',
+    is_active: true,
+  },
+];
+
+export const initialAdSenseSettings: AdSenseSettings = {
+  id: '00000000-0000-0000-0000-000000000004',
+  publisher_id: 'pub-1234567890123456',
+  verification_code: '',
+  adsense_enabled: true,
+  global_ads_enabled: true,
+  auto_ads_enabled: false,
+  status: 'ENABLED',
+  max_article_ads: 3,
+  max_homepage_ads: 3,
+  max_category_ads: 2,
+  consent_required: false,
+  consent_mode: 'EEA_UK',
+};
+
+export const initialAuditLogs: AuditLog[] = [
+  { id: 'log-1', user_email: 'admin@palgharkhabar.com', action: 'PUBLISH_ARTICLE', entity: 'Article', entity_id: 'art-101', created_at: new Date(Date.now() - 1000 * 60 * 120).toISOString() },
+  { id: 'log-2', user_email: 'admin@palgharkhabar.com', action: 'UPDATE_AI_SETTINGS', entity: 'AIProviderConfig', entity_id: 'prov-1', created_at: new Date(Date.now() - 1000 * 60 * 240).toISOString() },
+];
